@@ -98,6 +98,21 @@ section:has(.body){margin-top:0}.tools{background:white;border-block:1px solid #
 @media(min-width:761px){.tools{margin-inline:0;padding-inline:0;background:transparent;border-top:0;padding-top:0;padding-bottom:19px}}
 }
 </style>
+<style>
+@media screen{
+main:has(.layout){padding-inline:3%;background:white}
+main:has(.layout) :is(.context,section){max-width:1220px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(292px,24vw,365px);gap:32px;align-items:start}
+.layout .body{min-width:0}.layout .body h1{font-size:29px}.layout .evidence{padding:18px 20px;overflow:auto}.layout table{font-size:14px}.layout .compare :is(td,th){padding:9px 5px}
+.layout .chat{position:sticky;top:18px;background:#f4f4f4;border-radius:10px;padding:18px;display:flex;flex-direction:column;height:clamp(470px,calc(100vh - 228px),790px);gap:14px;color:#232323;font:15px/1.48 "Segoe UI",sans-serif}
+.chat h2{font-size:17px;margin:0}.chat button{margin:0}.chat .row button{padding:5px}
+.messages{flex:1;overflow:auto;min-height:0;overscroll-behavior:contain}.messages>div{margin:6px 0 20px;overflow-wrap:anywhere;white-space:pre-wrap}.messages small{display:block;color:#656565;font-size:12px;margin-bottom:4px}.mine{background:white;border-radius:8px;padding:12px 14px;margin-left:20px!important}.answer{padding:0 6px}
+.chat .suggest{font-size:14px;gap:8px;line-height:1.35;background:white;border:1px solid #ddd;padding:10px 12px;align-self:start}.chat .suggest:hover{border-color:#666}.suggest svg{width:16px}
+.compose{padding:12px;background:white;border:1px solid #ccc;border-radius:10px}.compose:focus-within{border-color:#555}.compose textarea{height:55px;display:block;padding:0;border:0;outline:0;font:15px/1.4 "Segoe UI",sans-serif}.compose .action{margin-left:auto;border-radius:50%;padding:7px}
+@media(min-width:761px) and (max-width:1260px){body:has(.layout) aside{width:202px;padding-inline:12px}main:has(.layout){margin-left:202px;padding-inline:2%}.layout{gap:20px}.layout .body h1{font-size:26px}.layout .advice{font-size:16px;padding:15px}.layout .chat{padding:14px}}
+@media(max-width:980px){.layout{grid-template-columns:1fr}.layout .chat{position:static;height:490px}}
+}
+</style>
 <dialog id="choices" aria-labelledby="whytitle">
 <div class="row"><h1 id="whytitle">Почему я выбрал этот подход</h1><button autofocus onclick="this.closest('dialog').close()">Закрыть <svg aria-hidden="true" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" d="M18 6L6 18M6 6l12 12"/></svg></button></div>
 <p style="margin-top:24px">Я вынес рекомендацию в начало каждого ответа. Директор сразу видит, что можно сделать и какие данные стоит проверить. Для сравнения компаний я оставил графики, а исходные цифры и формулы открываются по запросу.</p>
@@ -117,13 +132,13 @@ section:has(.body){margin-top:0}.tools{background:white;border-block:1px solid #
 <h1 id="specTitle">Описание для разработки</h1>
 <h2>Экраны и переходы</h2>
 <p><b>Новый вопрос.</b> Директор вводит вопрос или выбирает один из пяти примеров. Enter и кнопка со стрелкой открывают соответствующий отчёт. Повторный запрос появляется в начале истории без дублей.</p>
-<p><b>Анализ.</b> Сначала показываем вывод и следующий шаг. Ниже — сравнение и ограничения данных. «Показать расчёт и данные» раскрывает формулу и исходные строки. Уточнение меняет результат в этом же отчёте. Закрытие панели сохраняет выбранные условия.</p>
+<p><b>Анализ.</b> Сначала показываем вывод и следующий шаг. Ниже — сравнение и ограничения данных. «Показать расчёт и данные» раскрывает формулу и исходные строки. Enter отправляет уточнение, Shift + Enter переносит строку. Закрытие панели сохраняет выбранные условия.</p>
 <p><b>Отчёты.</b> Личные и типовые отчёты собраны в отдельных списках. При открытии личного отчёта восстанавливаем вопрос и вариант расчёта.</p>
 <h2>Расчёты и ограничения</h2>
 <p>Сравниваем II и III кварталы 2026 года. Суммы в млн ₽. Нагрузка равна налогам к уплате, делённым на выручку. Разницу долей в процентных пунктах округляем после расчёта. При исключении платежа вычитаем 38 млн ₽ только из налогов «Прома» за III квартал.</p>
 <p>У «Агро» отсутствует сентябрь. Сравнение выручки по умолчанию охватывает пять компаний, итог по шести помечаем как предварительный. У «Логистик» показываем давность обновления. Неизвестные значения не заменяем нулём.</p>
 <h2>Состояния и проверки</h2>
-<p>В прототипе пять сценариев с локальными данными. Ответ появляется сразу. При пустом или неизвестном запросе предлагаем примеры. Уточнения доступны для нагрузки и выручки. Непонятное уточнение оставляет текущий расчёт на экране.</p>
+<p>В прототипе пять сценариев с локальными данными. Ответ появляется сразу. При пустом или неизвестном запросе предлагаем примеры. Справа — диалог по отчёту. Для нагрузки и выручки уточнение пересчитывает показатели, для остальных вопросов поясняет цифры. Непонятное уточнение оставляет текущий расчёт на экране.</p>
 <p>Пока личных отчётов нет, показываем подсказку. Название — до 100 символов. Убираем пробелы по краям, отклоняем пустые и повторные названия. Отмена закрывает форму без записи. После сохранения открываем список с подтверждением. Если браузер запрещает запись, предупреждаем, что отчёт доступен до закрытия страницы.</p>
 <h2>Критерии готовности</h2>
 <ol><li>Без интернета на ширине 1440 px все пять вопросов открывают вывод, рекомендацию и проверяемые данные.</li>
@@ -148,7 +163,10 @@ function library(){return '<h2>Мои отчёты</h2><div class="list">'+(save
 function reportsView(msg=''){draw('<h1>Отчёты</h1>'+(msg?'<p role="status">'+msg+'</p>':'')+(temporary?'<p>Отчёты доступны до закрытия страницы.</p>':'')+library())}
 function resetView(){draw('<h1>Финансовый анализ</h1><form onsubmit="ask(event)">'+icon('search')+'<input aria-label="Ваш вопрос" placeholder="Задайте вопрос о финансах группы"><button aria-label="Задать вопрос">'+icon('arrow-up')+'</button></form><div id="hint" role="status"></div><h2>Примеры вопросов</h2><div class="list">'+items.map(([q,i],j)=>row(q,'show('+j+')',i)).join('')+'</div>')}
 function ask(e){e.preventDefault();let v=$('form input').value.toLowerCase(),i=[/не хват|нехват|денег|в срок|поступлен/,/нагруз|налог/,/выруч/,/пен[иейя]/,/контраг|меридиан/].findIndex(x=>x.test(v));if(/пен[иейя]/.test(v))i=3;else if(/нагруз/.test(v))i=1;else if(/контраг|меридиан/.test(v))i=4;if(i<0)$('#hint').textContent='Попробуйте один из вопросов ниже.';else show(i)}
-function show(i,a=false,c=false){
+let thread=[],draft=''
+function show(i,a=false,c=true,keep=false){
+ if(!keep){thread=[];draft=''}
+
  cur=i;alt=a;chat=c;historyList=[i,...historyList.filter(j=>j!==i)];recent.hidden=false;$('#history').innerHTML=historyList.map(j=>'<button onclick="show('+j+')">'+icon('history')+titles[j]+'</button>').join('')
  let [q,,title,body]=items[i],vals=data.map(([r,s,m,d,f,t,u,v,p],j)=>[u-v,100*((u-(a&&!j?38:0))/s-t/r),s-r,p,f][i])
  let n=[6,5,a?6:5,6,2][i],pairs=vals.slice(0,n).map((v,j)=>[names[j],v]).sort((a,b)=>b[1]-a[1])
@@ -167,12 +185,40 @@ a?'Дождитесь данных «Агро» за сентябрь, преж�
 'Пока сохраните условия отгрузки. Сверьте сроки по счетам «Меридиана» с датами платежей. Если есть просрочка, обсудите лимит новых отгрузок.'][i]
  let grid=(labels,rows)=>'<table class="compare"><tr>'+labels.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table>'
  let comparison=i===4?grid(['Компания','Роль «Меридиана»','Долг покупателя'],[['Торг','65 % долга всех покупателей','214,5 млн ₽'],['Строй','Основной заказчик','Сумма неизвестна']]):i===0||i===3?grid(['Компания','Налоги не уплачены в срок',i?'Пени':'Рост долга покупателей'],[['Торг','33 млн ₽',i?'1,9 млн ₽':'235 млн ₽'],['Строй','16 млн ₽',i?'0,8 млн ₽':'75 млн ₽'],['Итого','49 млн ₽',i?'2,7 млн ₽':'310 млн ₽']]):'<h2>'+(i===1?'Изменение нагрузки, п. п.':'Изменение выручки, млн ₽')+'</h2>'+bars
- let toggle=i===1?(a?'Вернуть платёж':'Исключить платёж 38 млн ₽'):i===2?(a?'Без «Агро»':'Включить «Агро»'):''
- let btn=toggle?'<button class="soft" onclick="show(cur,!alt,true)">'+toggle+'</button>':''
- draw('<div class="row tools"><button onclick="resetView()">'+icon('arrow-left')+'Новый вопрос</button><button class="action" onclick="save()">'+icon('bookmark')+'Сохранить отчёт</button></div><p class="muted question">'+icon('search')+q+'</p><div class="'+(chat?'layout':'')+'"><div class="body"><h1>'+title+'</h1><div class="advice"><div class="tag">'+icon('arrow-right')+'Что сделать</div>'+action+(chat?'':btn)+'</div><div class="evidence"><h2>На чём основан вывод</h2>'+body+comparison+'<p class="notice">'+(i===4?'Источник — данные на 30 сентября и пояснения к таблице.':notes)+'</p><details><summary>Показать расчёт и данные</summary><p>'+calc+'</p><small>Исходные суммы, млн ₽ · II и III кварталы 2026</small><table><tr><th>Компания</th>'+cols.map(j=>'<th>'+head[j]+'</th>').join('')+'</tr>'+data.map((r,l)=>'<tr><td>'+names[l]+'</td>'+cols.map(j=>'<td>'+fmt(r[j])+'</td>').join('')+'</tr>').join('')+'</table></details></div></div>'+(chat?'<div class="chat"><div class="row"><h2>Уточнение</h2><button aria-label="Закрыть" onclick="show(cur,alt)">'+icon('x')+'</button></div><p>'+(a?(i===1?'Платёж исключён. Лидер изменился с «Прома» на «Сервис».':'Включены все шесть компаний.'):'Можно изменить условия сравнения.')+'</p>'+btn+'<p></p><textarea placeholder="Уточните вопрос…"></textarea><button class="action" onclick="refine()">Отправить</button><p id="reply" role="status"></p></div>':'')+'</div>')
- if(toggle&&!chat)$('.row').insertAdjacentHTML('beforeend','<button class="soft" onclick="show(cur,alt,true)">Уточнить</button>')
+ if(!thread.length)thread=[['Вы',items[i][0]],['Аналитика',title+(title.endsWith('.')?' ':'. ')+['Проверьте поступления на даты уплаты налогов.',a?'Платёж за 2025 год исключён.':'В расчёт вошёл разовый платёж 38 млн ₽. Можно проверить, как он повлиял на результат.',a?'Учтены все шесть компаний.':'У «Агро» нет данных за сентябрь. Можно посмотреть предварительный итог по всем шести компаниям.','Известны суммы пеней, но нет дат их оплаты.','У «Торга» и «Строя» один крупный покупатель.'][i]]]
+ let btn='<button class="soft" onclick="show(cur,alt,true,true)">Открыть диалог</button>'
+ draw('<div class="row tools"><button onclick="resetView()">'+icon('arrow-left')+'Новый вопрос</button><button class="action" onclick="save()">'+icon('bookmark')+'Сохранить отчёт</button></div><p class="muted question">'+icon('search')+q+'</p><div class="'+(chat?'layout':'')+'"><div class="body"><h1>'+title+'</h1><div class="advice"><div class="tag">'+icon('arrow-right')+'Что сделать</div>'+action+'</div><div class="evidence"><h2>На чём основан вывод</h2>'+body+comparison+'<p class="notice">'+(i===4?'Источник — данные на 30 сентября и пояснения к таблице.':notes)+'</p><details><summary>Показать расчёт и данные</summary><p>'+calc+'</p><small>Исходные суммы, млн ₽ · II и III кварталы 2026</small><table><tr><th>Компания</th>'+cols.map(j=>'<th>'+head[j]+'</th>').join('')+'</tr>'+data.map((r,l)=>'<tr><td>'+names[l]+'</td>'+cols.map(j=>'<td>'+fmt(r[j])+'</td>').join('')+'</tr>').join('')+'</table></details></div></div>'+(chat?panel():'')+'</div>')
+ if(!chat)$('.tools').insertAdjacentHTML('beforeend',btn)
+ else {let log=$('.messages');log.scrollTop=log.scrollHeight}
+
 }
-document.addEventListener('keydown',e=>{if(e.target.matches('.chat textarea')&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();refine()}});function refine(){let v=$('textarea').value.toLowerCase();if(/без|исключ|убер|не учитыв/.test(v))show(cur,cur===1,true);else if(/верн|включ|учти|все комп/.test(v))show(cur,cur===2,true);else reply.textContent='Выберите предложенное уточнение.'}
+document.addEventListener('keydown',e=>{if(e.target.matches('.chat textarea')&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();refine()}}); 
+function suggestion(){return ['Кто не уплатил налоги вовремя?',alt?'Верни платёж в расчёт':'Исключи разовый платёж 38 млн ₽',alt?'Посчитай без «Агро»':'Включи «Агро»','Сколько пеней у каждой компании?','Как получились 214,5 млн ₽?'][cur]}
+function panel(){
+ return '<div class="chat" role="region" aria-label="Диалог по отчёту"><div class="row"><h2>Уточнить ответ</h2><button aria-label="Скрыть диалог" onclick="draft=$(\'.chat textarea\').value;show(cur,alt,false,true)">'+icon('x')+'</button></div><div class="messages" role="log">'+thread.map(([who,msg])=>'<div class="'+(who==='Вы'?'mine':'answer')+'"><small>'+who+'</small>'+esc(msg)+'</div>').join('')+'</div><button class="suggest" onclick="refine(suggestion())">'+icon('arrow-up-right')+suggestion()+'</button><div class="compose"><textarea aria-label="Уточнение" placeholder="Напишите уточнение…" maxlength="500">'+esc(draft)+'</textarea><button class="action" aria-label="Отправить" onclick="refine()">'+icon('arrow-up')+'</button></div></div>'
+}
+function refine(input){
+ let raw=(input||$('.chat textarea').value).trim()
+ if(!raw)return
+ let v=raw.toLowerCase().replaceAll('ё','е'),next=alt,reply=''
+ let remove=/без|исключ|убер|убра|не уч|вычт|отмен|не включ/.test(v),add=/верн|возвр|включ|учти|учесть|добав|со всеми|с учетом|все (шесть|6|комп)|по шести|назад|исходн/.test(v)
+ if(cur===1&&/платеж|38|разов|отсроч|исходн|верн|назад/.test(v)&&!/агро|пеней|выручк/.test(v)&&(remove||add||/с платеж/.test(v))){
+ next=remove
+ reply=next?'Без 38 млн ₽ на первом месте «Сервис» (+0,82 п. п.). У «Прома» рост всего 0,07 п. п.':'С учётом платежа на первом месте «Пром» (+4,49 п. п.).'
+ }else if(cur===2&&/агро|все комп|все 6|шест|исходн|верн/.test(v)&&!/платеж|налог/.test(v)&&(remove||add||/с «?агро|по шести/.test(v))){
+ next=!remove&&!/исходн/.test(v)
+ reply=next?'По шести компаниям рост 10,6 %. Итог предварительный, у «Агро» нет сентября.':'Без «Агро» рост 13,5 %. Выручка выросла на 288 млн ₽.'
+ }else if(cur===0&&/кто|сколько|компани|срок/.test(v))reply='«Торг» не уплатил в срок 33 млн ₽ (74 − 41), «Строй» — 16 млн ₽ (46 − 30). Всего 49 млн ₽.'
+ else if(cur===3&&/сколько|компани|торг|строй/.test(v))reply='В таблице у «Торга» 1,9 млн ₽, у «Строя» 0,8 млн ₽. Фактическая оплата не подтверждена.'
+ else if(cur===4&&/214|65|сумм|расчет|долг/.test(v))reply='Покупатели должны «Торгу» 330 млн ₽. На «Меридиан» приходится 65 % этой суммы. 330 × 0,65 = 214,5 млн ₽.'
+ else if(cur===4&&/срок|ограни|отгруз/.test(v))reply='С июля срок оплаты увеличили с 30 до 90 дней. Нужны даты счетов и платежей, чтобы подтвердить просрочку.'
+ else if(cur===1&&/почему|как|откуда/.test(v))reply='Сравниваем долю налогов в выручке за два квартала. В августе «Пром» погасил 38 млн ₽ за 2025 год. Этот платёж можно исключить.'
+ let ok=!!reply
+ thread.push(['Вы',raw],['Аналитика',reply||'Не удалось уточнить расчёт. Попробуйте подсказку под диалогом.'])
+ draft=ok?'':raw
+ show(cur,next,true,true)
+ $('.chat textarea').focus({preventScroll:true})
+}
 function save(){err.textContent='';$('#savebox input').value=titles[cur]+(alt?(cur===1?' без 38 млн ₽':' с «Агро»'):'')+' · III кв. 2026';savebox.showModal()}
 function saveReport(){let name=$('#savebox input').value.trim();if(!name||saved.some(r=>r.name===name)){err.textContent='Укажите название, которого ещё нет в списке';return}saved.unshift({name,cur,alt});try{localStorage.vectorReports=JSON.stringify(saved)}catch{temporary=true}savebox.close();reportsView('Отчёт сохранён')}
 function openSaved(j){show(saved[j].cur,saved[j].alt)}
